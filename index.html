@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seyed Atta Rahimi | Computer Science, ML & Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Seyed Atta Rahimi, Computer Science undergraduate in Birmingham, UK specializing in Machine Learning, Cybersecurity, and Software Engineering." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            slatecard: '#111827',
+            slateborder: '#1F2937',
+            cyanaccent: '#38BDF8',
+            indigoaccent: '#818CF8',
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px -5px rgba(56, 189, 248, 0.25)',
+            'glow-indigo': '0 0 30px -5px rgba(129, 140, 248, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.55);
+    }
+
+    /* Print styling for CV Preview Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area, #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-[#F9FAFB] font-sans antialiased selection:bg-cyanaccent/30 selection:text-cyanaccent transition-colors duration-300">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] overflow-hidden">
+    <div class="mx-auto h-full max-w-6xl bg-gradient-to-b from-cyan-500/10 via-indigo-500/5 to-transparent dark:from-cyanaccent/10 dark:via-indigoaccent/5 dark:to-transparent blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slateborder/90 bg-white/85 dark:bg-obsidian/85 backdrop-blur-md transition-colors duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#about" class="group flex items-center gap-2.5 rounded-lg focus:outline-none">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 dark:from-cyanaccent dark:to-indigoaccent text-white dark:text-obsidian font-mono font-bold text-sm shadow-sm transition-transform duration-200 group-hover:scale-105">
+          AR
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Seyed Atta Rahimi</span>
+          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">CS • ML • Security</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
+        <a href="#about" class="hover:text-cyan-600 dark:hover:text-cyanaccent transition-colors">About</a>
+        <a href="#projects" class="hover:text-cyan-600 dark:hover:text-cyanaccent transition-colors">Projects</a>
+        <a href="#credentials" class="hover:text-cyan-600 dark:hover:text-cyanaccent transition-colors">Skills &amp; Credentials</a>
+        <a href="#contact" class="hover:text-cyan-600 dark:hover:text-cyanaccent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- GitHub Link -->
+        <a href="https://github.com/atta-rahimi" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub (@atta-rahimi)" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slateborder bg-slate-100/70 dark:bg-slatecard text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 dark:hover:border-cyanaccent/50 hover:text-cyan-600 dark:hover:text-cyanaccent transition-all">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle Light/Dark Mode" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slateborder bg-slate-100/70 dark:bg-slatecard text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 dark:hover:border-cyanaccent/50 hover:text-cyan-600 dark:hover:text-cyanaccent transition-all">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="h-4 w-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="h-4 w-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Download CV Button -->
+        <button id="open-cv-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-cyanaccent px-3.5 py-2 text-xs sm:text-sm font-semibold text-white dark:text-obsidian shadow-sm hover:bg-slate-800 dark:hover:bg-sky-300 transition-all">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Download CV</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slateborder bg-slate-100/70 dark:bg-slatecard text-slate-700 dark:text-slate-300">
+          <svg id="mobile-menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slateborder bg-white dark:bg-obsidian px-4 py-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slatecard">About</a>
+      <a href="#projects" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slatecard">Projects</a>
+      <a href="#credentials" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slatecard">Skills &amp; Credentials</a>
+      <a href="#contact" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slatecard">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="about" class="relative bg-grid-pattern border-b border-slate-200/80 dark:border-slateborder/80">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-8 space-y-6">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-cyan-500/30 dark:border-cyanaccent/30 bg-cyan-500/10 dark:bg-cyanaccent/10 px-3.5 py-1.5 text-xs font-mono font-medium text-cyan-700 dark:text-cyanaccent">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Open to 2027 Graduate Roles &amp; Internships • Birmingham, UK</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.1]">
+              Seyed Atta Rahimi
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-slate-600 dark:text-slate-300 font-normal">
+              Computer Science Undergraduate building <span class="text-slate-900 dark:text-white font-medium">adaptive machine learning systems</span>, <span class="text-slate-900 dark:text-white font-medium">behavioral cybersecurity tools</span>, and <span class="text-slate-900 dark:text-white font-medium">data-driven desktop &amp; web interfaces</span>.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 dark:from-cyanaccent dark:to-indigoaccent px-5 py-3 text-sm font-semibold text-white dark:text-obsidian shadow-glow-cyan hover:opacity-95 transition-all">
+                <span>View Featured Projects</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a href="https://github.com/atta-rahimi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slateborder bg-white dark:bg-slatecard px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500/60 dark:hover:border-cyanaccent/60 hover:text-cyan-600 dark:hover:text-cyanaccent transition-all">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub (@atta-rahimi)</span>
+              </a>
+
+              <button type="button" data-copy-email="atta.rahimi.cs@gmail.com" class="copy-email-btn inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slateborder bg-slate-100/80 dark:bg-slatecard/80 px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/60 dark:hover:border-indigoaccent/60 hover:text-indigo-600 dark:hover:text-indigoaccent transition-all">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Technical Telemetry Card -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slateborder bg-white/90 dark:bg-slatecard/95 p-6 shadow-lg dark:shadow-glow-indigo backdrop-blur-sm">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slateborder pb-3.5 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">profile.json</span>
+              </div>
+
+              <dl class="space-y-3.5 font-mono text-xs sm:text-[13px]">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500 dark:text-slate-400">degree:</dt>
+                  <dd class="text-right font-medium text-slate-900 dark:text-slate-100">BSc (Hons) Computer Science</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500 dark:text-slate-400">standing:</dt>
+                  <dd class="text-right font-semibold text-cyan-600 dark:text-cyanaccent">Expected First-Class Honours</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500 dark:text-slate-400">location:</dt>
+                  <dd class="text-right text-slate-800 dark:text-slate-200">Birmingham, United Kingdom</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500 dark:text-slate-400">focus_areas:</dt>
+                  <dd class="text-right text-indigo-600 dark:text-indigoaccent">SWE • ML • Cybersecurity</dd>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-slateborder">
+                  <dt class="text-slate-500 dark:text-slate-400 mb-2">flagship_research:</dt>
+                  <dd class="rounded-xl bg-slate-100 dark:bg-obsidian/90 border border-slate-200/80 dark:border-slateborder p-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    Adaptive ML-Based Endpoint Detection &amp; Response (EDR) using Linux telemetry &amp; anomaly modeling.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slateborder/80">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-10">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyanaccent mb-2">
+              // Selected Engineering &amp; Research Work
+            </p>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+              Featured Projects
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+              Click any project card to inspect the full engineering case study, methodology, architecture, and key outcomes.
+            </p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" data-filter="All" class="filter-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono font-medium transition-all bg-slate-900 text-white dark:bg-cyanaccent dark:text-obsidian shadow-sm">
+              All
+            </button>
+            <button type="button" data-filter="Machine Learning" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono font-medium transition-all border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 dark:hover:border-cyanaccent/50">
+              Machine Learning
+            </button>
+            <button type="button" data-filter="Cybersecurity" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono font-medium transition-all border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 dark:hover:border-cyanaccent/50">
+              Cybersecurity
+            </button>
+            <button type="button" data-filter="Software & UX" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono font-medium transition-all border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 dark:hover:border-cyanaccent/50">
+              Software &amp; UX
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Rendered cleanly & interactively) -->
+        <div id="projects-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Cards populated via JavaScript for seamless filtering & case-study modal binding -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. SKILLS, EDUCATION & CERTIFICATIONS SECTION -->
+    <section id="credentials" class="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slateborder/80 bg-slate-100/50 dark:bg-obsidian/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigoaccent mb-2">
+            // Capabilities &amp; Academic Standing
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Skills, Education &amp; Credentials
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          
+          <!-- Card 1: Technical Stack -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 dark:bg-cyanaccent/15 text-cyan-600 dark:text-cyanaccent">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Technical Stack</h3>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                Core languages, machine learning libraries, systems environments, and UI tooling used across research and production builds.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-cyanaccent">Python</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Scikit-learn</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Pandas</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">NumPy</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">PySide6</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-indigoaccent">Linux (Ubuntu)</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Git</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">HTML/CSS/JavaScript</span>
+                <span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Jupyter Notebook</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slateborder/80 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-400">
+              <span>OS Environment</span>
+              <span class="text-slate-700 dark:text-slate-300">Ubuntu Linux / Bash</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Education -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 dark:bg-indigoaccent/15 text-indigo-600 dark:text-indigoaccent">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Education</h3>
+              </div>
+
+              <div class="space-y-3">
+                <span class="inline-block rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  Expected First-Class Honours
+                </span>
+                <h4 class="text-base font-bold text-slate-900 dark:text-white">
+                  BSc (Hons) Computer Science
+                </h4>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  Birmingham, UK • Graduating 2027
+                </p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                  Focused on Machine Learning, Systems &amp; Network Security, Algorithms &amp; Data Structures, Software Engineering, and Human-Computer Interaction.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slateborder/80">
+              <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                Dissertation: <span class="text-slate-800 dark:text-slate-200">Adaptive ML Endpoint Detection</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Certifications & Recognition -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Certifications &amp; Awards</h3>
+              </div>
+
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-500 dark:bg-cyanaccent"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Microsoft Copilot Prompt Engineering Competition Winner</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Awarded 1st place for structured AI workflow design &amp; prompt optimization.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-500 dark:bg-indigoaccent"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Kaggle AI &amp; Machine Learning Certifications</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Applied feature engineering, supervised modeling, and data validation.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">INSIDE LVMH Certificate</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Innovation, digital experience &amp; end-to-end product lifecycle strategy.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. APPLICATION-READY CONTACT & FOOTER SECTION -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-8 sm:p-12 shadow-xl">
+          <!-- Decorative accent corner -->
+          <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-500/10 dark:bg-cyanaccent/10 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block rounded-lg border border-cyan-500/30 dark:border-cyanaccent/30 bg-cyan-500/10 dark:bg-cyanaccent/10 px-3 py-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyanaccent">
+                Recruiter &amp; Hiring Manager Direct Access
+              </span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Let’s build resilient, intelligent software together.
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                I am actively seeking <strong class="text-slate-900 dark:text-white font-semibold">2027 Graduate Roles</strong> and <strong class="text-slate-900 dark:text-white font-semibold">Software Engineering, Machine Learning, or Cybersecurity Internships</strong> across the UK. Reach out directly or inspect my repositories on GitHub.
+              </p>
+
+              <!-- Action Links -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" data-copy-email="atta.rahimi.cs@gmail.com" class="copy-email-btn inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-cyanaccent px-5 py-3 text-sm font-semibold text-white dark:text-obsidian hover:opacity-90 transition-all shadow-sm">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy Email Address</span>
+                </button>
+
+                <a href="https://github.com/atta-rahimi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-cyan-500 dark:hover:border-cyanaccent transition-all">
+                  <span>GitHub (@atta-rahimi)</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/seyed-atta-rahimi" target="_blank" rel="noopener noreferrer" title="Update with your exact LinkedIn handle" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-indigoaccent transition-all">
+                  <svg class="h-4 w-4 fill-current text-sky-600 dark:text-cyanaccent" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- GitHub Pages Deployment / CV Drop Note -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slateborder bg-slate-50/90 dark:bg-obsidian/90 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigoaccent">DEPLOYMENT NOTE // CV.PDF</span>
+                  <button type="button" id="footer-cv-btn" class="font-mono text-xs underline text-cyan-600 dark:text-cyanaccent hover:opacity-80">
+                    Preview CV &rarr;
+                  </button>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  When deploying to <code class="rounded bg-slate-200 dark:bg-slatecard px-1.5 py-0.5 font-mono text-slate-800 dark:text-slate-200">atta-rahimi.github.io</code>, place your compiled <code class="rounded bg-slate-200 dark:bg-slatecard px-1.5 py-0.5 font-mono text-cyan-700 dark:text-cyanaccent">CV.pdf</code> in the root repository folder alongside <code class="rounded bg-slate-200 dark:bg-slatecard px-1.5 py-0.5 font-mono text-slate-800 dark:text-slate-200">index.html</code>. The CV modal includes both direct <code class="font-mono">CV.pdf</code> download and instant browser Print-to-PDF support.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <footer class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 dark:border-slateborder/80 pt-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
+          <p class="font-mono">&copy; 2026 Seyed Atta Rahimi. Built for performance &amp; accessibility.</p>
+          <div class="flex items-center gap-5 font-mono">
+            <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">Top &uarr;</a>
+            <a href="https://github.com/atta-rahimi" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyanaccent transition-colors">github.com/atta-rahimi</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJECT CASE-STUDY MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <!-- Backdrop -->
+    <div id="project-modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slateborder pb-4">
+        <div>
+          <span id="modal-project-badge" class="inline-block rounded-lg border border-cyan-500/30 dark:border-cyanaccent/30 bg-cyan-500/10 dark:bg-cyanaccent/10 px-2.5 py-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyanaccent mb-2">
+            Badge
+          </span>
+          <h3 id="modal-project-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            Project Title
+          </h3>
+        </div>
+        <button id="close-project-modal" type="button" aria-label="Close case study modal" class="rounded-xl border border-slate-200 dark:border-slateborder p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-obsidian dark:text-slate-400">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Case Study Body -->
+      <div class="mt-6 space-y-5 text-sm sm:text-base">
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1.5">01 // The Problem</h4>
+          <p id="modal-project-problem" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyanaccent mb-1.5">02 // Engineering Approach</h4>
+          <p id="modal-project-approach" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">03 // Key Outcomes &amp; Impact</h4>
+          <ul id="modal-project-outcomes" class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigoaccent mb-2">04 // Tech Stack</h4>
+          <div id="modal-project-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slateborder pt-4">
+        <a id="modal-project-repo" href="https://github.com/atta-rahimi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-cyanaccent px-4 py-2.5 text-xs sm:text-sm font-semibold text-white dark:text-obsidian hover:opacity-90 transition-all">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>Inspect on GitHub</span>
+        </a>
+        <button id="close-project-modal-secondary" type="button" class="rounded-xl border border-slate-300 dark:border-slateborder px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian">
+          Close Case Study
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV PREVIEW & PRINTABLE MODAL -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div id="cv-modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard shadow-2xl">
+      <!-- Top Action Bar -->
+      <div class="no-print sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slateborder bg-slate-50/95 dark:bg-obsidian/95 px-6 py-4 backdrop-blur-md">
+        <div>
+          <h3 id="cv-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Curriculum Vitae — Preview</h3>
+          <p class="font-mono text-xs text-slate-500 dark:text-slate-400">ATS-Optimized • Printable to PDF or direct CV.pdf</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="CV.pdf" download="Seyed_Atta_Rahimi_CV.pdf" id="direct-cv-download" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slateborder bg-white dark:bg-slatecard px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-cyan-500 dark:hover:border-cyanaccent">
+            <span>Download CV.pdf</span>
+          </a>
+          <button type="button" id="print-cv-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-cyanaccent px-3.5 py-2 text-xs font-semibold text-white dark:text-obsidian hover:opacity-90">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button type="button" id="close-cv-modal" aria-label="Close CV Preview" class="rounded-xl border border-slate-200 dark:border-slateborder p-2 text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slatecard">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable CV Document Sheet -->
+      <div id="cv-printable-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">SEYED ATTA RAHIMI</h1>
+            <p class="text-sm font-medium text-slate-600">Computer Science Undergraduate • Software Engineering, Machine Learning &amp; Cybersecurity</p>
+          </div>
+          <div class="text-xs font-mono text-slate-600 sm:text-right space-y-0.5">
+            <p>Birmingham, United Kingdom</p>
+            <p>github.com/atta-rahimi</p>
+            <p>atta.rahimi.cs@gmail.com</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h2>
+          <div class="flex flex-col sm:flex-row sm:justify-between text-sm font-semibold">
+            <span>BSc (Hons) Computer Science — Birmingham, UK</span>
+            <span class="font-mono text-xs text-slate-600">Expected 2027 (First-Class Honours)</span>
+          </div>
+          <p class="text-xs text-slate-700 mt-1">Core Focus: Machine Learning, Endpoint &amp; Network Security, Algorithms, Software Architecture, Human-Computer Interaction.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
+          <p class="text-xs text-slate-800 leading-relaxed">
+            <strong>Languages &amp; Web:</strong> Python, JavaScript, HTML5, CSS3, Bash<br />
+            <strong>ML &amp; Data Science:</strong> Scikit-learn, Pandas, NumPy, Jupyter Notebook, Feature Engineering, Anomaly Detection<br />
+            <strong>Systems &amp; Tooling:</strong> Linux (Ubuntu), Git, GitHub, PySide6 (Qt), Figma, Useberry
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Selected Technical Projects</h2>
+          <div class="space-y-3 text-xs text-slate-800">
+            <div>
+              <div class="flex justify-between font-semibold text-slate-900">
+                <span>Adaptive ML-Based Endpoint Detection &amp; Response (EDR) Framework</span>
+                <span class="font-mono text-slate-600">2026–2027</span>
+              </div>
+              <p class="mt-0.5 text-slate-700">Behavioral threat analysis framework fusing public cyber threat telemetry with live Linux endpoint logs to detect anomalous process execution in real time using Python and Scikit-learn.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-semibold text-slate-900">
+                <span>Warehouse Vehicle Tracking &amp; Telemetry GUI</span>
+                <span class="font-mono text-slate-600">Python • PySide6</span>
+              </div>
+              <p class="mt-0.5 text-slate-700">Desktop telemetry dashboard providing historical route playback, start/finish coordinate markers, and four-zone theoretical movement tracking.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-semibold text-slate-900">
+                <span>Mushroom Classification ML Pipeline</span>
+                <span class="font-mono text-slate-600">Python • Scikit-learn</span>
+              </div>
+              <p class="mt-0.5 text-slate-700">End-to-end supervised ML pipeline benchmarking encoding strategies, feature importance rankings, and cross-validated classifier accuracy.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-semibold text-slate-900">
+                <span>Smart Tour Guide &amp; AR Companion App</span>
+                <span class="font-mono text-slate-600">Figma • Useberry</span>
+              </div>
+              <p class="mt-0.5 text-slate-700">Interactive mobile &amp; smart-glasses navigation prototype with spontaneous multi-stop routing, empirically validated through Useberry usability studies.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Certifications &amp; Recognition</h2>
+          <ul class="list-disc pl-4 text-xs text-slate-800 space-y-1">
+            <li><strong>Microsoft Copilot Prompt Engineering Competition Winner</strong> — Recognized for structured AI workflow design.</li>
+            <li><strong>Kaggle AI &amp; Machine Learning Certifications</strong> — Practical ML modeling, preprocessing, and evaluation.</li>
+            <li><strong>INSIDE LVMH Certificate</strong> — Innovation, product lifecycle management, and digital consumer experience.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slateborder bg-slate-900 dark:bg-slatecard px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-xl opacity-0 translate-y-3 transition-all duration-300">
+    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Project Case Study Data Store
+      const projectsData = [
+        {
+          id: 'edr-framework',
+          title: 'Adaptive ML-Based Endpoint Detection & Response (EDR) Framework',
+          categories: ['Cybersecurity', 'Machine Learning'],
+          badge: 'Final Year Project (2026–2027)',
+          featured: true,
+          summary: 'Behavioral threat analysis framework combining public cyber threat telemetry datasets with Linux endpoint logs to detect anomalous system activity in real time.',
+          tech: ['Python', 'Machine Learning', 'Cybersecurity', 'Linux Telemetry', 'Scikit-learn'],
+          repoUrl: 'https://github.com/atta-rahimi',
+          problem: 'Traditional signature-based endpoint security tools struggle to detect novel living-off-the-land binaries (LOLBins) and zero-day behavioral anomalies on Linux hosts without generating high false-positive alert fatigue.',
+          approach: 'Engineered an adaptive behavioral telemetry pipeline that normalizes public cyber threat datasets alongside live Ubuntu Linux process, syscall, and network logs. Trained unsupervised and supervised anomaly detection models in Scikit-learn with adaptive baseline thresholds.',
+          outcomes: [
+            'Unified heterogeneous threat telemetry and local Linux endpoint logs into a standardized feature schema.',
+            'Demonstrated real-time detection of anomalous process spawning and privilege escalation patterns.',
+            'Designed modular architecture for low-overhead endpoint monitoring and explainable anomaly scoring.'
+          ]
+        },
+        {
+          id: 'warehouse-gui',
+          title: 'Warehouse Vehicle Tracking & Telemetry GUI',
+          categories: ['Software & UX'],
+          badge: 'Desktop Application',
+          featured: false,
+          summary: 'Interactive graphical user interface built with PySide6 featuring historical path visualization, start/finish markers, and four-zone theoretical movement tracking.',
+          tech: ['Python', 'PySide6', 'Data Visualization', 'GUI Engineering'],
+          repoUrl: 'https://github.com/atta-rahimi',
+          problem: 'Logistics operators needed a responsive desktop visualization tool to inspect warehouse vehicle trajectories, verify zone transitions, and audit historical movement paths without latency.',
+          approach: 'Architected a native desktop application in Python using PySide6 (Qt). Implemented custom 2D canvas rendering for historical coordinate trails, distinct start/finish waypoint markers, and real-time four-zone spatial boundary partitioning.',
+          outcomes: [
+            'Delivered smooth playback and inspection of multi-waypoint vehicle telemetry trajectories.',
+            'Implemented automated four-zone spatial tracking to flag zone dwell times and routing bottlenecks.',
+            'Built an intuitive, operator-friendly desktop layout with clean visual hierarchy.'
+          ]
+        },
+        {
+          id: 'mushroom-ml',
+          title: 'Mushroom Classification ML Pipeline',
+          categories: ['Machine Learning'],
+          badge: 'GitHub Repository',
+          featured: false,
+          summary: 'End-to-end supervised classification pipeline evaluating feature importance, preprocessing strategies, and predictive accuracy across biological tabular datasets.',
+          tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Jupyter'],
+          repoUrl: 'https://github.com/atta-rahimi',
+          problem: 'High-stakes biological classification requires zero-leakage preprocessing, rigorous categorical encoding, and transparent feature attribution rather than opaque black-box predictions.',
+          approach: 'Constructed a reproducible Scikit-learn pipeline in Jupyter Notebook utilizing Pandas and NumPy. Compared multiple categorical encoders, cross-validated ensemble and linear classifiers, and extracted permutation and tree-based feature importances.',
+          outcomes: [
+            'Identified key morphological predictors driving high-confidence classification accuracy.',
+            'Eliminated data leakage by encapsulating transformations inside Scikit-learn Pipeline objects.',
+            'Documented full exploratory data analysis (EDA) and evaluation metrics on GitHub.'
+          ]
+        },
+        {
+          id: 'smart-tour-ar',
+          title: 'Smart Tour Guide & AR Companion App',
+          categories: ['Software & UX'],
+          badge: 'HCI & Usability Study',
+          featured: false,
+          summary: 'Companion mobile app concept featuring spontaneous multi-stop routing and hands-free smart glasses navigation, validated via Useberry usability testing and Figma prototypes.',
+          tech: ['Figma', 'Useberry', 'UX Research', 'Prototyping'],
+          repoUrl: 'https://github.com/atta-rahimi',
+          problem: 'Pedestrian tourists frequently experience cognitive overload when juggling static map apps while navigating unfamiliar cities, especially when making spontaneous multi-stop detours.',
+          approach: 'Designed an end-to-end interactive prototype in Figma pairing a mobile itinerary planner with minimalist heads-up smart glasses turn cues. Conducted task-based remote usability testing via Useberry to measure task completion and friction points.',
+          outcomes: [
+            'Validated spontaneous multi-stop route recalculation workflows with real user test cohorts.',
+            'Reduced visual distraction through glanceable AR directional indicators.',
+            'Iterated information architecture based on Useberry heatmap and time-on-task analytics.'
+          ]
+        }
+      ];
+
+      // 2. DOM Elements
+      const projectsGrid = document.getElementById('projects-grid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectModal = document.getElementById('project-modal');
+      const cvModal = document.getElementById('cv-modal');
+      const toastEl = document.getElementById('toast');
+      const toastMessageEl = document.getElementById('toast-message');
+      let toastTimeout = null;
+
+      // 3. Toast Feedback Helper
+      function showToast(message) {
+        if (!toastEl || !toastMessageEl) return;
+        toastMessageEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 3000);
+      }
+
+      // 4. Copy Email with Fallback (iFrame-safe)
+      function copyTextToClipboard(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied email: ' + text);
+        } catch (err) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(textArea);
+      }
+
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.getAttribute('data-copy-email') || 'atta.rahimi.cs@gmail.com';
+          copyTextToClipboard(email);
+        });
+      });
+
+      // 5. Render Project Cards
+      function renderProjects(category = 'All') {
+        const filtered = category === 'All'
+          ? projectsData
+          : projectsData.filter((p) => p.categories.includes(category));
+
+        projectsGrid.innerHTML = filtered.map((project) => {
+          const tagsHtml = project.tech.map((t) =>
+            `<span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-50 dark:bg-obsidian px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">${t}</span>`
+          ).join('');
+
+          const flagshipRing = project.featured
+            ? 'ring-1 ring-cyan-500/30 dark:ring-cyanaccent/30'
+            : '';
+
+          return `
+            <article 
+              data-project-id="${project.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Open case study for ${project.title}"
+              class="project-card group relative cursor-pointer rounded-2xl border border-slate-200 dark:border-slateborder bg-white dark:bg-slatecard p-6 sm:p-7 shadow-sm hover:border-cyan-500/60 dark:hover:border-cyanaccent/60 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-glow-cyan transition-all duration-200 flex flex-col justify-between ${flagshipRing}">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/25 dark:border-cyanaccent/25 bg-cyan-500/10 dark:bg-cyanaccent/10 px-2.5 py-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyanaccent">
+                    ${project.badge}
+                  </span>
+                  <span class="font-mono text-xs text-slate-400 dark:text-slate-500 group-hover:text-cyan-600 dark:group-hover:text-cyanaccent transition-colors">
+                    Case Study &rarr;
+                  </span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyanaccent transition-colors leading-snug">
+                  ${project.title}
+                </h3>
+
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  ${project.summary}
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slateborder/80 flex flex-wrap gap-1.5">
+                ${tagsHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind click & Enter key events to open Case Study Modal
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const openHandler = () => {
+            const id = card.getAttribute('data-project-id');
+            openProjectModal(id);
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      // 6. Category Filter Interaction
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-cyanaccent', 'dark:text-obsidian', 'shadow-sm');
+            b.classList.add('border', 'border-slate-200', 'dark:border-slateborder', 'bg-white', 'dark:bg-slatecard', 'text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-cyanaccent', 'dark:text-obsidian', 'shadow-sm');
+          btn.classList.remove('border', 'border-slate-200', 'dark:border-slateborder', 'bg-white', 'dark:bg-slatecard', 'text-slate-700', 'dark:text-slate-300');
+          renderProjects(selected);
+        });
+      });
+
+      // 7. Project Case-Study Modal Logic
+      function openProjectModal(projectId) {
+        const project = projectsData.find((p) => p.id === projectId);
+        if (!project) return;
+
+        document.getElementById('modal-project-badge').textContent = project.badge;
+        document.getElementById('modal-project-title').textContent = project.title;
+        document.getElementById('modal-project-problem').textContent = project.problem;
+        document.getElementById('modal-project-approach').textContent = project.approach;
+        document.getElementById('modal-project-repo').href = project.repoUrl;
+
+        const outcomesList = document.getElementById('modal-project-outcomes');
+        outcomesList.innerHTML = project.outcomes.map((o) => `<li>${o}</li>`).join('');
+
+        const tagsContainer = document.getElementById('modal-project-tags');
+        tagsContainer.innerHTML = project.tech.map((t) =>
+          `<span class="rounded-lg border border-slate-200 dark:border-slateborder bg-slate-100 dark:bg-obsidian px-3 py-1 font-mono text-xs font-medium text-slate-800 dark:text-cyanaccent">${t}</span>`
+        ).join('');
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('close-project-modal-secondary').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectModal);
+
+      // 8. CV Preview Modal Logic
+      function openCvModal() {
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCvModal() {
+        cvModal.classList.add('hidden');
+        cvModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('open-cv-btn').addEventListener('click', openCvModal);
+      document.getElementById('footer-cv-btn').addEventListener('click', openCvModal);
+      document.getElementById('close-cv-modal').addEventListener('click', closeCvModal);
+      document.getElementById('cv-modal-backdrop').addEventListener('click', closeCvModal);
+      document.getElementById('print-cv-btn').addEventListener('click', () => window.print());
+
+      // Escape key closes active modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!projectModal.classList.contains('hidden')) closeProjectModal();
+          if (!cvModal.classList.contains('hidden')) closeCvModal();
+        }
+      });
+
+      // 9. Dark / Light Theme Toggle
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      themeToggleBtn.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('atta-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (err) { /* ignore storage restrictions */ }
+      });
+
+      // Restore saved preference (default remains dark)
+      try {
+        const savedTheme = localStorage.getItem('atta-portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) { /* default dark */ }
+
+      // 10. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Initial render
+      renderProjects('All');
+    })();
+  </script>
+</body>
+</html>
